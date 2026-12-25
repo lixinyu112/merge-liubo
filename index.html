@@ -337,6 +337,8 @@ class World {
   drop(){
     if(this.cool>0||this.ended)return false;
     let p=this.add(this.current,this.aim,49);p.vy=35;p.born=-1;
+    // A new drop starts above the line at low speed. It isn't part of the stack yet.
+    p.entering=true;
     this.moves++;this.turn++;delete this.chains[this.turn-10];p.source=this.turn;this.lastAction='drop';
     this.current=this.next;
     let roll=Math.random();
@@ -390,6 +392,7 @@ class World {
    for(let p of bodies){
     p.vy+=1610*DT;p.vx*=.9984;p.vy*=.999;
     p.x+=p.vx*DT;p.y+=p.vy*DT;
+    if(p.entering&&p.y-p.r>=LINE)p.entering=false;
     p.w*=.98;p.angle+=p.w*DT;
     // The portraits rock as the balls roll, then turn back toward the player.
     p.angle=clamp(p.angle,-.63,.63);
@@ -408,6 +411,9 @@ class World {
        this.combine(a,b);i--;break;
       }
       if(d2>=limit*limit)continue;
+      // A blocked drop must still count even when it never gets below the line.
+      if(a.entering&&dy>0)a.entering=false;
+      if(b.entering&&dy<0)b.entering=false;
       let d=Math.sqrt(d2),nx=d?dx/d:1,ny=d?dy/d:0;
       let rate=a.inv/(a.inv+b.inv),other=1-rate;
       let overlap=(limit-d)*.86;
@@ -441,12 +447,22 @@ class World {
       }
     }
    }
-   const over=bodies.some(p=>p.y-p.r<LINE-.5&&Math.abs(p.vy)<95&&this.clock-p.born>.31);
+   const over=bodies.some(p=>!p.entering&&p.y-p.r<LINE-.5&&Math.abs(p.vy)<95&&this.clock-p.born>.31);
    this.danger=over?this.danger+DT:Math.max(0,this.danger-3*DT);
    if(this.danger>=2){this.ended=true;this.events.over?.()}
   }
   save(){let {events,...data}=this;return JSON.stringify(data)}
-  restore(data){Object.assign(this,JSON.parse(data))}
+  restore(data){
+   Object.assign(this,JSON.parse(data));
+   // Older saves capture a drop immediately on release, before its first step.
+   if(this.lastAction==='drop'&&this.cool>.40){
+    const p=this.pieces.find(p=>p.source===this.turn&&p.born===-1);
+    if(p&&p.entering===undefined&&p.hit<0&&p.y>=49&&p.y<55&&p.vy>=35){
+     p.entering=true;
+     if(this.danger<.04&&!this.pieces.some(q=>q!==p&&q.y-q.r<LINE-.5))this.danger=0;
+    }
+   }
+  }
 }
 
 const KEY='daliubo-v2-save';
