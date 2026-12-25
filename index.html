@@ -169,9 +169,31 @@ button.albumItem:active{transform:scale(.975)}
 #dialog small{display:block;color:#79542d;font-weight:800;font-size:18px;line-height:1.55}
 #dialog .byline{background:#ffe383;padding:8px 20px;display:inline-block;border-radius:30px;font-size:20px;margin-bottom:12px}
 #dialog[data-screen="book"]{padding:26px 20px 24px}
-#dialog[data-screen="awards"]{padding:26px 20px 24px}
-.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px auto 0}
-.badge{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;align-items:flex-start;border:2px solid #e0d7b9;background:#fffdf3;text-align:left;border-radius:17px;padding:10px 11px;height:99px}
+#dialog[data-screen="awards"]{padding:21px 20px 24px}
+#dialog[data-screen="awards"] h2{margin-bottom:12px}
+#awardTabs{display:flex;gap:6px;border:3px solid var(--ink);background:#fffdf4;padding:4px;border-radius:32px}
+#awardTabs button{flex:1;gap:8px;line-height:1;height:43px;border-radius:27px;font-size:21px;color:#516581}
+#awardTabs button[aria-pressed=true]{background:#ffdf54;color:var(--ink);box-shadow:inset 0 -4px #ffbd2e}
+#awardTabs img{width:28px}
+#awardTabs b{font:900 17px "Avenir Next",Arial,sans-serif;letter-spacing:.3px}
+.secretGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px auto}
+.secret{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:144px;position:relative;border-radius:21px;border:3px solid #dda243;background:#fff1ab;box-shadow:inset 0 -5px #ffe382;line-height:1.16;font-size:18px;white-space:nowrap}
+.secret .serial{position:absolute;top:6px;left:7px;color:#9b6928;font:900 14px "Avenir Next",sans-serif}
+.secret img{width:87px;margin-top:2px;filter:drop-shadow(0 3px #16274322)}
+.secret[aria-pressed=true]{border-color:var(--ink);background:#ffde46;box-shadow:0 4px var(--ink),inset 0 -6px #ffb42e;transform:translateY(-3px)}
+.secret.locked{color:#657696;background:#eef5fe;border:2.5px dashed #a8bdd6;box-shadow:none;font-size:17px}
+.secret.locked img{width:76px;margin:10px auto 3px}
+.secret.locked .serial{color:#7486a6}
+#secretInfo{display:flex;flex-direction:column;align-items:center;justify-content:center;height:151px;gap:9px;border-radius:22px;background:#203a65;color:white;line-height:1.38;font-size:18px}
+#secretInfo .reason{color:#bfe9ff;font-size:16px}
+#secretInfo strong{display:inline-flex;align-items:center;gap:8px;background:#ffe264;color:var(--ink);border-radius:25px;padding:5px 18px;font-size:23px}
+#secretInfo strong img{width:27px}
+#secretInfo.empty{gap:5px}
+#secretInfo.empty img{width:34px}
+#secretInfo.empty strong{background:none;padding:0;font-size:21px;color:#ffdf57}
+#secretInfo.empty span{font-size:17px;line-height:1.55}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px auto 0}
+.badge{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;align-items:flex-start;border:2px solid #e0d7b9;background:#fffdf3;text-align:left;border-radius:17px;padding:9px 11px;height:96px}
 .badge.done{border-color:#e8ae3b;background:#ffeda7}
 .badge:last-child{grid-column:1/-1}
 .badge .achievement{display:flex;align-items:center;gap:6px;font-size:20px}
@@ -197,6 +219,10 @@ button.albumItem:active{transform:scale(.975)}
 .reportNumbers b{display:block;color:var(--ink);font-size:26px;margin:4px auto 0}
 #newTitle{font-size:24px;font-weight:900;padding:9px 18px;line-height:1.2;background:#ffdf53;display:inline-flex;gap:10px;border-radius:28px;align-items:center}
 #newTitle img{width:27px}
+#newTitle span{border-left:2px solid #d59c18;padding-left:12px;display:inline-flex;align-items:center;gap:5px;font-size:16px}
+#newTitle span img{width:14px}
+#newTitle:active{transform:translateY(2px)}
+.verdict{margin:11px auto 0;font-size:19px;line-height:1.45;color:#794628}
 #dialog #notice{font-size:16px}
 #dialog[data-screen="poster"]{padding-top:23px;padding-bottom:24px}
 #dialog[data-screen="poster"] h2{margin-bottom:11px;font-size:30px}
@@ -218,6 +244,8 @@ button.albumItem:active{transform:scale(.975)}
 .mobile #awardMsg{inset:3px 4px 9px 50%;border-radius:8px 21px 21px 8px;height:auto;gap:5px}
 .mobile #awardMsg em{font-size:17px}
 .mobile #awardMsg strong{font-size:23px}
+#awardMsg.rare{background:#203a65;color:#f9fcff}
+#awardMsg.rare strong{color:#ffe165}
 @media (prefers-reduced-motion:no-preference){#awardMsg{animation:appear .18s ease-out}}
 .mobile #logo{pointer-events:auto}
 body.watching #hint{opacity:0!important}
@@ -324,7 +352,7 @@ body.watching .floating{animation-play-state:paused}
     <div id="points" class="num">0</div>
     <div id="highest"><span><img data-icon="trophy" alt="">最高分</span><b id="best" class="num">0</b></div>
    </div>
-   <div id="awardMsg" role="status" hidden><em><img data-icon="badge" alt="">新成就</em><strong></strong></div>
+   <div id="awardMsg" role="status" hidden><em><img data-icon="badge" alt=""><span id="awardLabel">新成就</span></em><strong></strong></div>
   </section>
   <div id="field" tabindex="0" role="application" aria-label="移动指针或用左右方向键瞄准，点击或按空格投放相同头像">
    <div id="well">
@@ -359,6 +387,7 @@ class World {
     this.high=4;this.score=0;this.streak=0;this.bestChain=0;
     this.counts=Array(11).fill(0);this.turn=0;this.contactTurn=0;this.quaked=false;this.quakeAt=-10;
     this.chains={};this.earlyBoss=false;this.lastAction='';
+    this.moments=[];this.pickedTitle='';this.closeCall=false;this.quakeTurn=0;
     this.moves=0;this.current=0;this.next=1;this.aim=255;this.won=false;
     // Start with a few pieces so the first pair is always available.
     let x=1,prev;
@@ -401,6 +430,7 @@ class World {
   quake(){
     if(this.ended||this.quaked||!this.moves)return false;
     this.quaked=true;this.quakeAt=this.clock;this.turn++;this.contactTurn=this.turn;this.lastAction='quake';
+    this.quakeTurn=this.turn;
     this.cool=.67;
     const kick=Math.random()<.5?-1:1;
     this.pieces.forEach((p,i)=>{
@@ -499,10 +529,13 @@ class World {
    }
    const over=bodies.some(p=>!p.entering&&p.y-p.r<LINE-.5&&Math.abs(p.vy)<95&&this.clock-p.born>.31);
    this.danger=over?this.danger+DT:Math.max(0,this.danger-3*DT);
+   this.events.survey?.(this);
    if(this.danger>=2){this.ended=true;this.events.over?.()}
   }
   save(){let {events,...data}=this;return JSON.stringify(data)}
   restore(data){
+   // A pre-achievements snapshot has no round metadata to restore.
+   this.moments=[];this.pickedTitle='';this.closeCall=false;this.quakeTurn=0;
    Object.assign(this,JSON.parse(data));
    // Older saves capture a drop immediately on release, before its first step.
    if(this.lastAction==='drop'&&this.cool>.40){
@@ -549,18 +582,74 @@ const achievements=[
  ['真神了','单次投放或地震达 5 连击',5,()=>world.bestChain],
  ['我命由我','全程不撤回，合成第 11 级',1,()=>+(world.won&&charges===3)]
 ];
+// The ID never depends on display order. The collection is permanent, while
+// moments and the selected title belong to the board snapshot (including undo).
+const secrets={
+ leave:['带薪放假','场上同时有 5 个摸鱼波','摸鱼办主任','五个人都在摸鱼，鱼开始加班了。',3,'role'],
+ babies:['幼儿园园长','场上同时有 6 个奶娃波','金牌月嫂','六个奶嘴，没一个肯先睡。',0,'role'],
+ quake:['公司倒闭','发动地震，没触发一次合成','无效努力大师','全公司都换了工位，没一个人升职。',2,'fear'],
+ board:['董事会','场上同时有 3 个老板波','首席开会官','三个老板开了个会，决定再开个会。',5,'role'],
+ rescue:['极限续命','越线倒计时最后 0.2 秒脱险','压线求生王','刘波都站起来了，又被你按回去了。',4,'fear'],
+ undo:['我不相信','连续成功撤回 3 次','首席反悔官','撤回了三步，手指倒是很坚定。',1,'stare'],
+ gaze:['大眼瞪小眼','全场盯人后，连续对视 30 秒','对视冠军','你没眨眼，刘波的眼镜先起雾了。',3,'stare'],
+ chain:['真的是人类吗','一次投放或地震达 6 连击','连锁反应之神','只动了一下手指，半家公司升职了。',8,'stare'],
+ capital:['资本的力量','场上同时有 2 个富豪波和 1 个老板波','刘波控股人','两个富豪一落座，老板也开始写周报。',6,'role']
+};
+const secretKeys=Object.keys(secrets);
+career.secrets=Array.isArray(career.secrets)?[...new Set(career.secrets.filter(k=>secretKeys.includes(k)))]:[];
+let consecutiveUndos=0;
+function notifyAward(name,hidden){
+ const tag=$('awardMsg');
+ if(!hidden&&!tag.hidden&&tag.classList.contains('rare')&&world.clock<awardUntil)return;
+ tag.classList.toggle('rare',hidden);
+ $('awardLabel').textContent=hidden?'隐藏成就':'新成就';
+ tag.querySelector('strong').textContent=name;
+ tag.hidden=false;awardUntil=world.clock+(hidden?2.6:1.95);
+ $('medals').classList.add('new');
+}
+function discover(id){
+ if(world.moments.includes(id))return;
+ world.moments.push(id);
+ if(!career.secrets.includes(id)){
+  career.secrets.push(id);career.newSecret=id;
+  notifyAward(secrets[id][0],true);
+ }
+ invalidate();
+}
+// Inspect the resolved board, excluding the aiming preview and pieces still
+// entering from above the line. No changes to collision or scoring rules.
+const onBoard=new Uint16Array(11);
+function survey(w){
+ if(w!==world||state!=='play')return;
+ if(w.danger>=1.8-1e-7)w.closeCall=true;
+ if(w.closeCall&&w.danger===0){
+  w.closeCall=false;discover('rescue');
+ }
+ if(w.quakeTurn){
+  const turn=w.quakeTurn,elapsed=w.clock-w.quakeAt;
+  if(w.chains[turn])w.quakeTurn=0;
+  else if(w.danger>=2||(elapsed>=panicTime&&(elapsed>=3||
+   !w.pieces.some(p=>p.source===turn&&Math.hypot(p.vx,p.vy)>48)))){
+   w.quakeTurn=0;discover('quake');
+  }
+ }
+ if(w.bestChain>=6&&!w.moments.includes('chain'))discover('chain');
+ onBoard.fill(0);
+ for(const p of w.pieces)if(!p.entering)onBoard[p.l]++;
+ if(onBoard[3]>=5)discover('leave');
+ if(onBoard[0]>=6)discover('babies');
+ if(onBoard[5]>=3)discover('board');
+ if(onBoard[6]>=2&&onBoard[5])discover('capital');
+}
+
 function award(checkOnly=false){
  const fresh=[];
  achievements.forEach(([name,desc,max,get],id)=>{
    if(!career.unlocked.includes(id)&&get()>=max){career.unlocked.push(id);fresh.push(name)}
  });
  if(fresh.length)career.unread=true;
- $('medals').classList.toggle('new',career.unread);
- if(!checkOnly&&fresh.length){
-   const tag=$('awardMsg');
-   tag.querySelector('strong').textContent=fresh[0]+(fresh.length>1?' 等 '+fresh.length+' 项':'');
-   tag.hidden=false;awardUntil=world.clock+1.95;
- }
+ $('medals').classList.toggle('new',!!(career.unread||career.newSecret));
+ if(!checkOnly&&fresh.length)notifyAward(fresh[0]+(fresh.length>1?' 等 '+fresh.length+' 项':''),false);
 }
 function commitRun(){
  if(!world)return;
@@ -574,7 +663,7 @@ function saveNow(){
  if(!world)return;
  career.best=best;career.reached=reached;
  career.run=world.moves||world.quaked||world.score||world.ended||charges<3?
-  {snapshot:world.save(),undo:undoStack,charges,wonAt,screen:state==='poster'?lastScreen:state}:null;
+  {snapshot:world.save(),undo:undoStack,charges,consecutiveUndos,wonAt,screen:state==='poster'?lastScreen:state}:null;
  try{
   localStorage.setItem(KEY,JSON.stringify(career));
   localOK=true;
@@ -599,6 +688,7 @@ function restoreRun(){
  world=new World(events);world.restore(run.snapshot);
  undoStack=Array.isArray(run.undo)?run.undo.filter(validWorld).slice(-3):[];
  charges=Number.isInteger(run.charges)?clamp(run.charges,0,3):3;
+ consecutiveUndos=Number.isInteger(run.consecutiveUndos)?clamp(run.consecutiveUndos,0,3-charges):0;
  wonAt=Number.isFinite(run.wonAt)?run.wonAt:null;
  lastStored=world.clock;storeThrough=world.clock+3;
  refresh();silence();render();
@@ -607,19 +697,33 @@ function restoreRun(){
  else show('continue');
  return true;
 }
-function getTitle(){
- if(world.high===10)return charges===3?'天选刘波':'刘波本波';
- if(world.high===9)return '波门老祖';
- if(world.high===8)return '刘波的人生导师';
- if(world.bestChain>=5)return '连锁反应大师';
- if(world.high===7)return '霸总经纪人';
- if(world.high===6)return '刘波投资人';
- if(world.earlyBoss)return '创业加速器';
- if(world.counts[3]>=3)return '摸鱼搭子';
- if(world.counts[2]>=2)return '金牌带教';
- if(merges()>0)return '刘波同桌';
- return '初来乍到';
+// Show a title earned this round. A victory always gets its original top title
+// first, and players can switch when several moments qualified.
+function ordinaryTitle(){
+ if(world.high===10)return charges===3?['天选刘波','宇宙都合出来了，撤回键还没拆封。']:['刘波本波','刘波已经接管宇宙，明天照常打卡。'];
+ if(world.high===9)return ['波门老祖','人都飞升了，工作群还没退。'];
+ if(world.high===8)return ['刘波的人生导师','众卿平身，今天不用写日报。'];
+ if(world.bestChain>=5)return ['连锁反应大师','你只管投，剩下的刘波自己谈。'];
+ if(world.high===7)return ['霸总经纪人','合同签了，玫瑰还叼在嘴里。'];
+ if(world.high===6)return ['刘波投资人','刘波实现了财富自由，你还在上班。'];
+ if(world.earlyBoss)return ['创业加速器','工牌还没捂热，就坐上老板椅了。'];
+ if(world.high===5)return ['工位继承人','总算当上老板，办公桌还是那张。'];
+ if(world.counts[3]>=3)return ['摸鱼搭子','墨镜一戴，谁也没看见谁。'];
+ if(world.counts[2]>=2)return ['金牌带教','带出一批打工波，活儿还是你的。'];
+ if(merges()>0)return ['刘波同桌','红领巾系好了，作业借我看一眼。'];
+ return ['初来乍到','刘波刚到场，先认认人。'];
 }
+function titleChoices(){
+ const picks=['chain','rescue','capital','board','babies','leave','undo','quake','gaze']
+   .filter(id=>world.moments.includes(id)).map(id=>[id,secrets[id][2],secrets[id][3]]);
+ const regular=['regular',...ordinaryTitle()];
+ return world.high===10?[regular,...picks]:[...picks,regular];
+}
+function currentTitle(){
+ const list=titleChoices();
+ return list.find(v=>v[0]===world.pickedTitle)||list[0];
+}
+function getTitle(){return currentTitle()[1]}
 
 const $=id=>document.getElementById(id),body=document.body,board=$('board'),ctx=board.getContext('2d');
 const root=document.documentElement;
@@ -671,7 +775,7 @@ function refresh(){
  scores();
  $('quakeCount').textContent=world.quaked?'0':'1';
  $('quake').disabled=world.quaked;
- $('medals').classList.toggle('new',career.unread);
+ $('medals').classList.toggle('new',!!(career.unread||career.newSecret));
  $('times').textContent=charges;$('undo').disabled=!charges;
  $('hint').style.opacity=world.moves||pointer!==null?'0':'1';
  $('field').setAttribute('aria-label','当前'+names[world.current]+'。方向键瞄准，空格投放。');
@@ -722,9 +826,9 @@ function merged(level,x,y,points,streak){
  popups.push({x,y:y-R[level],level,born:world.clock,points,streak,quote:phrase||'',tier:index});
  award();invalidate();
 }
-function win(){wonAt=world.clock;burst(240,180,115,true);award();invalidate()}
+function win(){wonAt=world.clock;world.pickedTitle='';burst(240,180,115,true);award();invalidate()}
 function over(){wonAt=null;silence();show('over')}
-Object.assign(events,{merge:merged,win,over});
+Object.assign(events,{merge:merged,win,over,survey});
 function clearMotion(){
  voice.stop();
  clearRoles();
@@ -735,10 +839,11 @@ function clearMotion(){
 function newRound(){
  commitRun();
  world=new World(events);
- undoStack=[];charges=3;clearMotion();award(true);invalidate();resume();
+ undoStack=[];charges=3;consecutiveUndos=0;clearMotion();award(true);invalidate();resume();
  if(!localOK)toast('浏览器未开放存储，本局无法自动保存');
 }
 function remember(before){
+ consecutiveUndos=0;
  undoStack.push(before);if(undoStack.length>3)undoStack.shift();
  refresh();invalidate();saveNow();
 }
@@ -763,7 +868,9 @@ function undo(){
  if(state!=='play'&&state!=='over'||!charges||wonAt!==null)return;
  if(!undoStack.length){toast('投放后就能撤回啦');return}
  const last=world.lastAction;
- charges--;world.restore(undoStack.pop());clearMotion();invalidate();resume();
+ charges--;world.restore(undoStack.pop());clearMotion();
+ if(++consecutiveUndos===3)discover('undo');
+ invalidate();resume();
  toast((last==='quake'?'已撤回地震':'已撤回')+'，还剩 '+charges+' 次');
 }
 function dotStar(c,x,y,size,color,turn=0){
@@ -1172,6 +1279,9 @@ function addArtwork(rows){
    if(!faces[key])faces[key]=[];
    if(!moods[key])moods[key]=[];
    faces[key][level]=im;moods[key][level]=src;
+   if(state==='awards'){
+    for(const image of document.querySelectorAll('.secret img[data-look="'+key+'-'+level+'"]'))image.src=src;
+   }
    if(key==='hero'&&stageMode===(level?'stare':'fear'))heroImg.src=src;
    if(key==='role'){
     const thumb=document.querySelector('[data-face="'+level+'"] img');
@@ -1206,7 +1316,8 @@ async function loadArtwork(files){
 const eyeContactMS=10000, panicTime=1.45;
 let lastInputTime=performance.now(),stageMode='live',modeSince=0,sessionFaces=new WeakMap(),nextFaceId=0;
 let performanceState={mode:'live',roles:[],guide:'plain'};
-const eyeActivity=()=>{lastInputTime=performance.now()};
+let gazeSince=null;
+const eyeActivity=()=>{lastInputTime=performance.now();gazeSince=null};
 for(const type of ['pointerdown','pointerup','pointercancel','keydown','keyup','wheel','click','touchstart','touchend']){
  window.addEventListener(type,eyeActivity,{passive:true,capture:true});
 }
@@ -1216,6 +1327,7 @@ window.addEventListener('pointermove',e=>{
  lastPoint={x:e.clientX,y:e.clientY};
 },{passive:true,capture:true});
 window.addEventListener('focus',eyeActivity);
+window.addEventListener('blur',eyeActivity);
 document.addEventListener('visibilitychange',eyeActivity);
 function clearRoles(){
  eyeActivity();sessionFaces=new WeakMap();nextFaceId=0;
@@ -1247,6 +1359,9 @@ function sceneAt(now,t){
  const idle=state==='play'&&!document.hidden&&!pressLeft&&!pressRight&&pointer===null&&now-lastInputTime>=eyeContactMS;
  const mode=quake>=0&&quake<panicTime?'fear':idle?'stare':'live';
  enterMood(mode,t);
+ if(mode!=='stare')gazeSince=null;
+ else if(gazeSince===null)gazeSince=now;
+ else if(now-gazeSince>=30000&&!world.moments.includes('gaze'))discover('gaze');
  const pieces=world.pieces;
  const stage={mode,guide:mode==='live'?(world.current===3?'role':world.current===0&&t%2.5<.29?'suck':'plain'):mode,roles:[],bubbles:[],age:t-modeSince};
  if(mode!=='live'){
@@ -1421,7 +1536,38 @@ function badgeGrid(){
    const done=career.unlocked.includes(i),val=done?threshold:Math.min(get(),threshold);
    return '<div class="badge '+(done?'done':'')+'"><div class="achievement">'+pic('badge')+n+'</div><div class="job">'+desc+'</div><div class="track"><div class="bar"><i style="width:'+100*val/threshold+'%"></i></div>'+(done?'已达成':val+' / '+threshold)+'</div></div>';
  });
- return '<div class="albumHead">已达成 '+career.unlocked.length+' / '+achievements.length+' 项</div><div class="badges">'+cards.join('')+'</div>';
+ return '<div class="badges">'+cards.join('')+'</div>';
+}
+let activeSecret='';
+function awardShelf(hidden=false){
+ const unlocked=career.secrets;
+ const tab=(isSecret,n,max)=>'<button data-do="'+(isSecret?'secrets':'regular')+'" aria-pressed="'+(hidden===isSecret)+'">'+
+  pic(isSecret?'mystery':'badge')+(isSecret?'隐藏':'常规')+' <b>'+n+' / '+max+'</b></button>';
+ let content='<div id="awardTabs" role="group" aria-label="成就分类">'+tab(false,career.unlocked.length,achievements.length)+tab(true,unlocked.length,secretKeys.length)+'</div>';
+ if(!hidden)return content+badgeGrid();
+ const chosen=unlocked.includes(activeSecret)?activeSecret:unlocked[unlocked.length-1];
+ const cards=secretKeys.map((id,i)=>{
+  if(!unlocked.includes(id))return '<div class="secret locked" aria-label="未解锁的隐藏成就"><span class="serial">0'+(i+1)+'</span>'+pic('mystery')+'<span>？？？</span></div>';
+  const [name,,,,face,mood]=secrets[id];
+  return '<button data-do="inspect" data-id="'+id+'" class="secret" aria-pressed="'+(chosen===id)+'"><span class="serial">0'+(i+1)+'</span><img data-look="'+mood+'-'+face+'" alt="" src="'+moods[mood][face]+'"><span>'+name+'</span></button>';
+ });
+ content+='<div class="secretGrid">'+cards.join('')+'</div>';
+ if(!chosen)return content+'<div id="secretInfo" class="empty">'+pic('badge')+'<strong>九个隐藏成就，九个整活称号</strong><span>达成条件后，问号会变成刘波。<br>解锁的称号会出现在本局人生报告里。</span></div>';
+ const [name,goal,title,roast]=secrets[chosen];
+ return content+'<div id="secretInfo" aria-live="polite"><div class="reason">'+name+' · '+goal+'</div><strong>'+pic('badge')+title+'</strong><span>'+roast+'</span></div>';
+}
+function switchShelf(hidden,selection){
+ if(selection&&career.secrets.includes(selection))activeSecret=selection;
+ $('shelf').innerHTML=awardShelf(hidden);
+ const next=$('shelf').querySelector(selection?'.secret[aria-pressed=true]':'#awardTabs [aria-pressed=true]');
+ if(next&&body.classList.contains('keynav'))next.focus({preventScroll:true});
+}
+function resultTitle(){
+ const [,title,joke]=currentTitle();
+ const multi=titleChoices().length>1;
+ return (multi?'<button id="newTitle" data-do="title" aria-label="切换本局称号，当前为'+title+'">':'<div id="newTitle">')+
+  pic('badge')+title+(multi?'<span>换一个 '+pic('arrow')+'</span></button>':'</div>')+
+  '<div class="verdict">'+joke+'</div>';
 }
 function album(){
  const entries=names.map((name,i)=>{
@@ -1447,7 +1593,10 @@ function show(s){
  }else if(s==='portrait'){
   title='Lv.'+(faceIndex+1)+'　'+names[faceIndex];close='book';html=portraitPanel();
  }else if(s==='awards'){
-  title='我的成就';close='resume';career.unread=false;$('medals').classList.remove('new');html=badgeGrid();
+  title='我的成就';close='resume';
+  if(career.newSecret)activeSecret=career.newSecret;
+  html='<div id="shelf">'+awardShelf(!!career.newSecret)+'</div>';
+  career.unread=false;career.newSecret='';$('medals').classList.remove('new');
  }else if(s==='continue'){
   title='接着上一局玩？';
   html='<img class="resumeFace" src="'+moods.role[world.high]+'" alt=""><div class="returnScore num">'+world.score+' 分</div><p id="keep">已投放 '+world.moves+' 次　·　最高身份 '+names[world.high]+'<br>剩余撤回 '+charges+' 次　·　地震 '+(world.quaked?'已使用':'可用')+'</p>'+button('resume','play','继续游戏','yellow wide')+button('ask','redo','重新开始','wide');
@@ -1461,7 +1610,7 @@ function show(s){
   const won=s==='won';
   title=won?'合成宇宙大刘波！':'本局结束';
   html='<img id="resultImage" src="'+moods.role[world.high]+'" alt=""><div>本局最高身份 · '+names[world.high]+'</div><div id="result" class="num">'+world.score+' 分</div>'+
-   '<div id="newTitle">'+pic('badge')+getTitle()+'</div>'+
+   '<div id="titleBlock" aria-live="polite">'+resultTitle()+'</div>'+
    '<div class="reportNumbers"><div>本局投放<b>'+world.moves+'</b></div><div>最高连击<b>'+world.bestChain+'</b></div><div>历史最高分<b>'+best+'</b></div></div>';
   if(won)html+=button('resume','play','继续挑战','yellow wide');
   else if(charges&&undoStack.length)html+=button('undo','undo','撤回最后一步（剩 '+charges+' 次）','wide');
@@ -1479,6 +1628,14 @@ function show(s){
 $('modal').onclick=e=>{
  const btn=e.target.closest('[data-do]'),act=btn?.dataset.do;
  if(act==='resume'||(!act&&e.target===$('modal')&&['pause','book','awards'].includes(state)))resume();
+ if(act==='regular'||act==='secrets'||act==='inspect')switchShelf(act!=='regular',btn.dataset.id);
+ if(act==='title'){
+  const choices=titleChoices(),i=choices.findIndex(v=>v[0]===currentTitle()[0]);
+  world.pickedTitle=choices[(i+1)%choices.length][0];
+  $('titleBlock').innerHTML=resultTitle();
+  if(body.classList.contains('keynav'))$('newTitle').focus({preventScroll:true});
+  saveNow();
+ }
  if(act==='ask'){lastScreen=state;show('restart')}
  if(act==='restart')newRound();
  if(act==='undo')undo();
@@ -1552,9 +1709,9 @@ function poster(){
    print(desc[a.i],137,y+1,18,blue,'left');
   }
  }
- const quote=world.won?finalQuote:quotes[reaction(world.bestChain)];
+ const joke=currentTitle()[2];
  c.setLineDash([4,5]);c.beginPath();c.moveTo(44,617);c.lineTo(406,617);c.strokeStyle='#e7ce85';c.lineWidth=2;c.stroke();c.setLineDash([]);
- print(quote||(world.counts[3]?'今天的鱼，就摸到这里。':'下一局，刘波还能走多远？'),225,642,quote?24:18,red);
+ print(joke,225,642,Math.min(18,358/joke.length),red);
  return canvas.toDataURL('image/png');
 }
 // Only give the embedded thumbnails a short head start. Broken/late images
